@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayuda Escolar IA</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Google Fonts (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Estilos Personalizados --- */
+        
+        body {
+            /* Usamos la fuente Inter importada, con un fallback estándar */
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            /* Color de fondo para toda la página, coincide con la sección principal */
+            background-color: #f8f9fa; /* Este es el color 'bg-light' de Bootstrap */
+        }
+
+        .header-gradient {
+            /* Creamos el degradado lineal para el encabezado como en la imagen */
+            background: linear-gradient(90deg, #6e80ff 0%, #876eff 100%);
+        }
+
+        .header-icon {
+            /* Hacemos el ícono del robot más grande */
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .rainbow-divider {
+            /* La barra de progreso/divisor con los colores del arcoíris */
+            height: 4px;
+            border: none;
+            /* Un degradado lineal con los colores clave */
+            background: linear-gradient(
+                to right, 
+                #ef4444, /* Rojo */
+                #f97316, /* Naranja */
+                #eab308, /* Amarillo */
+                #84cc16, /* Verde */
+                #3b82f6, /* Azul */
+                #a855f7  /* Púrpura */
+            );
+        }
+
+        .subject-button {
+            /* Damos un tamaño y espaciado consistente a los botones de materia */
+            padding: 0.75rem 1.5rem;
+            margin: 0.5rem 0.25rem;
+            font-size: 1rem;
+            font-weight: 500;
+            /* Agregamos una transición suave */
+            transition: all 0.2s ease-in-out;
+        }
+
+        /* Estilo para el botón de materia activo */
+        .subject-button.active {
+            box-shadow: 0 0 0 0.25rem rgba(66, 133, 244, 0.5);
+            transform: scale(1.05);
+            font-weight: 700;
+        }
+
+        .question-card {
+            /* Aplicamos el borde redondeado y la sombra de la imagen */
+            border-radius: 1rem; /* 1rem = 16px */
+            border: none;
+            /* Usamos una sombra sutil pero visible */
+            box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.08);
+        }
+
+        /* Estilo para la tarjeta de respuesta */
+        .response-card {
+            border-radius: 1rem;
+            border: 1px solid #dee2e6; /* Borde claro */
+            background-color: #ffffff;
+            box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.05);
+        }
+
+        .form-control-lg {
+            /* Hacemos el textarea un poco más alto */
+            min-height: 80px;
+        }
+
+        .footer-dark {
+            /* Un fondo oscuro para el pie de página */
+            background-color: #212529; /* Color 'bg-dark' de Bootstrap */
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <!-- ==== Encabezado ==== -->
+    <header class="header-gradient text-white text-center py-5">
+        <div class="container">
+            <i class="bi bi-robot header-icon"></i>
+            <h1 class="display-5 fw-bold">Ayuda Escolar IA</h1>
+            <p class="lead mb-0">Tu asistente para tareas escolares con juegos interactivos</p>
+        </div>
+    </header>
+
+    <!-- ==== Divisor Arcoíris ==== -->
+    <div class="rainbow-divider"></div>
+
+    <!-- ==== Contenido Principal ==== -->
+    <main class="py-5">
+        <div class="container">
+            
+            <!-- --- Sección de Materias --- -->
+            <section class="text-center mb-5">
+                <h2 class="fw-bold mb-4">Selecciona una materia</h2>
+                <div class="d-flex justify-content-center align-items-center flex-wrap">
+                    <!-- Usamos clases de Bootstrap para botones 'píldora' -->
+                    <button class="btn btn-primary rounded-pill subject-button m-1" data-materia="Ciencias">
+                        <i class="bi bi-beaker me-2"></i>Ciencias
+                    </button>
+                    <button class="btn btn-primary rounded-pill subject-button m-1" data-materia="Matemáticas">
+                        <i class="bi bi-calculator-fill me-2"></i>Matemáticas
+                    </button>
+                    <button class="btn btn-primary rounded-pill subject-button m-1" data-materia="Lenguaje">
+                        <i class="bi bi-book-fill me-2"></i>Lenguaje
+                    </button>
+                    <button class="btn btn-primary rounded-pill subject-button m-1" data-materia="Arte">
+                        <i class="bi bi-palette-fill me-2"></i>Arte
+                    </button>
+                    
+                    <!-- Dropdown Sociales -->
+                    <div class="btn-group m-1" role="group">
+                        <button id="sociales-btn" type="button" class="btn btn-primary rounded-pill subject-button dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-globe me-2"></i>Sociales
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="sociales-btn">
+                            <li><a class="dropdown-item subject-menu-item" href="#" data-materia="Historia">Historia</a></li>
+                            <li><a class="dropdown-item subject-menu-item" href="#" data-materia="Geografía">Geografía</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Dropdown Idiomas -->
+                    <div class="btn-group m-1" role="group">
+                        <button id="idiomas-btn" type="button" class="btn btn-primary rounded-pill subject-button dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-translate me-2"></i>Idiomas
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="idiomas-btn">
+                            <li><a class="dropdown-item subject-menu-item" href="#" data-materia="Inglés">Inglés</a></li>
+                            <li><a class="dropdown-item subject-menu-item" href="#" data-materia="Francés">Francés</a></li>
+                            <li><a class="dropdown-item subject-menu-item" href="#" data-materia="Portugués">Portugués</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- --- Sección de Pregunta --- -->
+            <section class="row justify-content-center">
+                <div class="col-lg-8 col-md-10">
+                    <!-- Usamos la clase 'card' de Bootstrap y nuestra clase personalizada -->
+                    <div class="card question-card">
+                        <div class="card-body p-4 p-md-5">
+                            <h3 class="text-center fw-bold mb-4">Haz tu pregunta</h3>
+                            <form id="question-form">
+                                <!-- Div para mostrar errores -->
+                                <div id="error-message" class="alert alert-danger d-none" role="alert"></div>
+                                <div class="mb-3">
+                                    <!-- Un 'textarea' es mejor para preguntas, lo hacemos más alto -->
+                                    <textarea class="form-control form-control-lg" id="pregunta" rows="3" placeholder="Escribe tu pregunta aquí..."></textarea>
+                                </div>
+                                <div class="text-center">
+                                    <!-- Botón verde (success) y grande (lg) -->
+                                    <button type="submit" class="btn btn-success btn-lg rounded-3 px-5">
+                                        Enviar
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- --- Sección de Respuesta (Oculta por defecto) --- -->
+            <section id="response-section" class="row justify-content-center mt-4 d-none">
+                <div class="col-lg-8 col-md-10">
+                    <div class="card response-card">
+                        <div class="card-body p-4 p-md-5">
+                            <h4 class="fw-bold mb-3">Respuesta de IA</h4>
+                            
+                            <!-- Spinner de Carga -->
+                            <div id="loading-spinner" class="text-center d-none">
+                                <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                                    <span class="visually-hidden">Pensando...</span>
+                                </div>
+                                <p class="mt-2 mb-0 fs-5">Consultando a la IA...</p>
+                            </div>
+                            
+                            <!-- Contenido de la Respuesta -->
+                            <div id="response-content" class="fs-5">
+                                <!-- La respuesta real irá aquí -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ==== Pie de Página ==== -->
+    <footer class="footer-dark text-white text-center py-3 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 Ayuda Escolar IA | Nicolas Ramos Patiño</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle (incluye Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    
+    <!-- JavaScript Personalizado (Conexión a la API de Gemini) -->
+    <script>
+        // --- Configuración de la API de Gemini ---
+        const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent";
+        const API_KEY = ""; // La clave se proporciona automáticamente en el entorno
+
+        // Instrucción del sistema para guiar la respuesta de la IA
+        const systemInstruction = `
+            Eres un asistente de ayuda escolar amigable, conocido como "Ayuda Escolar IA". 
+            Tu objetivo es proporcionar respuestas claras, concisas y pedagógicas. 
+            1. La respuesta debe ser de un máximo de 70 palabras. 
+            2. Enfócate siempre en la materia seleccionada por el estudiante. 
+            3. Responde a la pregunta directamente, ofreciendo una explicación sencilla y bien estructurada. 
+            4. El tono debe ser motivador y de apoyo.
+        `;
+
+        // --- Funciones de Utilidad ---
+
+        // Implementación de Reintento Exponencial (Exponential Backoff)
+        async function fetchWithRetry(url, options, retries = 3) {
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (!response.ok) {
+                        const errorBody = await response.json();
+                        console.error("API Error Response:", errorBody);
+                        throw new Error(`HTTP error! Status: ${response.status}`);
+                    }
+                    return response;
+                } catch (error) {
+                    if (i < retries - 1) {
+                        const delay = Math.pow(2, i) * 1000 + Math.random() * 1000; // 1s, 2s, 4s + jitter
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                    } else {
+                        throw error; 
+                    }
+                }
+            }
+        }
+        
+        // Función principal para llamar a la API de Gemini
+        async function callGeminiAPI(subject, query) {
+            // Contextualizamos la pregunta con la materia seleccionada
+            const finalPrompt = `Materia: ${subject}. Pregunta del estudiante: ${query}`;
+            
+            const payload = {
+                contents: [{ parts: [{ text: finalPrompt }] }],
+                tools: [{ "google_search": {} }], // Habilitar Grounding (búsqueda en Google)
+                systemInstruction: { parts: [{ text: systemInstruction }] },
+                config: {
+                    temperature: 0.1, // Respuesta factual y concisa
+                    maxOutputTokens: 1000 // Suficiente para respuesta y citas
+                }
+            };
+
+            const apiUrlWithKey = `${API_URL}?key=${API_KEY}`;
+            
+            try {
+                const response = await fetchWithRetry(apiUrlWithKey, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const text = candidate.content.parts[0].text;
+                    
+                    let sources = [];
+                    const groundingMetadata = candidate.groundingMetadata;
+                    if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                        sources = groundingMetadata.groundingAttributions
+                            .map(attribution => ({
+                                uri: attribution.web?.uri,
+                                title: attribution.web?.title,
+                            }))
+                            .filter(source => source.uri && source.title);
+                    }
+                    
+                    return { text, sources };
+                    
+                } else {
+                    console.error("API response missing text part:", result);
+                    return { text: "Lo siento, la IA no pudo generar una respuesta clara. Intenta reformular tu pregunta.", sources: [] };
+                }
+                
+            } catch (error) {
+                console.error("Error calling Gemini API:", error);
+                return { text: "Hubo un error de conexión con el asistente de IA. Por favor, verifica tu conexión y vuelve a intentarlo.", sources: [] };
+            }
+        }
+
+
+        // --- Lógica de Interfaz de Usuario (UI) ---
+
+        let selectedSubject = null;
+        const subjectButtons = document.querySelectorAll('.subject-button[data-materia]');
+        const subjectMenuItems = document.querySelectorAll('.subject-menu-item');
+        const dropdownToggles = document.querySelectorAll('.subject-button.dropdown-toggle');
+        
+        const questionForm = document.getElementById('question-form');
+        const preguntaInput = document.getElementById('pregunta');
+        const errorDiv = document.getElementById('error-message');
+        
+        const responseSection = document.getElementById('response-section');
+        const loadingSpinner = document.getElementById('loading-spinner');
+        const responseContent = document.getElementById('response-content');
+
+        
+        // --- Función para limpiar todos los botones ---
+        function clearAllActive() {
+            subjectButtons.forEach(btn => btn.classList.remove('active'));
+            dropdownToggles.forEach(toggle => toggle.classList.remove('active'));
+        }
+
+        // --- Lógica para los botones de materia (Directos) ---
+        subjectButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                clearError();
+                clearAllActive();
+                
+                button.classList.add('active');
+                selectedSubject = button.dataset.materia;
+            });
+        });
+
+        // --- Lógica para los items del dropdown ---
+        subjectMenuItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                clearError();
+                clearAllActive();
+
+                // Activar el botón 'padre' del dropdown
+                const parentToggle = item.closest('.btn-group').querySelector('.dropdown-toggle');
+                if (parentToggle) {
+                    parentToggle.classList.add('active');
+                }
+                
+                selectedSubject = item.dataset.materia;
+            });
+        });
+        
+        // --- Lógica para el envío del formulario ---
+        questionForm.addEventListener('submit', async (event) => {
+            event.preventDefault(); 
+            clearError();
+
+            const preguntaTexto = preguntaInput.value.trim();
+            
+            // --- Validaciones ---
+            if (!selectedSubject) {
+                showError('Por favor, selecciona una materia primero.');
+                return;
+            }
+            
+            if (preguntaTexto === '') {
+                showError('Por favor, escribe tu pregunta.');
+                preguntaInput.focus();
+                return;
+            }
+            
+            // --- Preparar la UI para la respuesta ---
+            responseSection.classList.remove('d-none');
+            loadingSpinner.classList.remove('d-none');
+            responseContent.classList.add('d-none');
+            responseContent.innerHTML = ''; 
+
+            // Limpiar el formulario mientras la IA trabaja
+            preguntaInput.value = '';
+
+            // --- Llamada a la API de Gemini ---
+            const apiResult = await callGeminiAPI(selectedSubject, preguntaTexto);
+
+            // --- Procesar y mostrar el resultado ---
+            loadingSpinner.classList.add('d-none');
+            responseContent.classList.remove('d-none');
+
+            let htmlResponse = '';
+
+            // 1. Mostrar el texto generado por la IA
+            htmlResponse += `
+                <h5 class="mb-3 text-primary"><i class="bi bi-patch-check-fill me-2"></i>Respuesta de ${selectedSubject}</h5>
+                <p class="mb-4">${apiResult.text}</p>
+            `;
+
+            // 2. Mostrar las fuentes si existen
+            if (apiResult.sources.length > 0) {
+                htmlResponse += `<p class="fw-bold border-top pt-3 mt-3">Fuentes Consultadas:</p>`;
+                htmlResponse += `<ul class="list-unstyled small">`;
+                apiResult.sources.forEach((source, index) => {
+                    // Usamos un ícono de enlace para las fuentes
+                    htmlResponse += `<li><a href="${source.uri}" target="_blank" rel="noopener noreferrer" class="text-decoration-none"><i class="bi bi-link-45deg me-1"></i>${source.title || 'Enlace sin título'}</a></li>`;
+                });
+                htmlResponse += `</ul>`;
+            } else {
+                 htmlResponse += `<p class="text-muted small border-top pt-3 mt-3">Información basada en el conocimiento general de la IA.</p>`;
+            }
+
+            responseContent.innerHTML = htmlResponse;
+
+            // Deseleccionar todos los botones y limpiar la materia
+            clearAllActive();
+            selectedSubject = null;
+        });
+
+        // --- Funciones de Ayuda (UI) ---
+        function showError(message) {
+            errorDiv.textContent = message;
+            errorDiv.classList.remove('d-none');
+        }
+
+        function clearError() {
+            errorDiv.classList.add('d-none');
+            errorDiv.textContent = '';
+        }
+
+    </script>
+</body>
+</html>
